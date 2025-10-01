@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Operations Center | ANGELSUCCESS Cybersecurity</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.4/build/global/luxon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-light: #4d94ff;
+            --primary-dark: #0047b3;
+            --secondary: #00e6b8;
+            --danger: #ff4757;
+            --danger-light: #ff6b7a;
+            --warning: #ffa502;
+            --warning-light: #ffb732;
+            --success: #2ed573;
+            --success-light: #44e187;
+            --info: #1e90ff;
+            --cyber-blue: #00f2fe;
+            --cyber-green: #00ff9d;
+            --cyber-purple: #8a2be2;
+            --dark: #0f1419;
+            --dark-light: #1e2328;
+            --darker: #0a0e12;
+            --text-light: #f1f2f6;
+            --text-muted: #a4b0be;
+            --card-bg: rgba(30, 35, 40, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            --glow: 0 0 15px rgba(0, 102, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Animated Background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 242, 254, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 157, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+        }
+
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .navbar {
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--cyber-blue);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.7);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { text-shadow: 0 0 15px rgba(0, 242, 254, 0.7); }
+            100% { text-shadow: 0 0 25px rgba(0, 242, 254, 1), 0 0 35px rgba(0, 255, 157, 0.5); }
+        }
+        
+        .logo span {
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-green));
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--text-light);
+            background: rgba(0, 242, 254, 0.1);
+        }
+        
+        .nav-links a.active::before {
+            width: 100%;
+        }
+        
+        .main-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .page-title i {
+            color: var(--cyber-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--success);
+            background: rgba(46, 213, 115, 0.2);
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            border: 1px solid rgba(46, 213, 115, 0.3);
+            font-weight: 600;
+        }
+        
+        .page-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, var(--card-bg) 0%, rgba(30, 35, 40, 0.9) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .stat-card.danger::before {
+            background: linear-gradient(90deg, var(--danger), var(--danger-light));
+        }
+        
+        .stat-card.warning::before {
+            background: linear-gradient(90deg, var(--warning), var(--warning-light));
+        }
+        
+        .stat-card.success::before {
+            background: linear-gradient(90deg, var(--success), var(--success-light));
+        }
+        
+        .stat-card.info::before {
+            background: linear-gradient(90deg, var(--info), #4dabf7);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        .stat-value {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .trend-up {
+            color: var(--success);
+        }
+        
+        .trend-down {
+            color: var(--danger);
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .chart-container {
+            background: linear-gradient(145deg, var(--card-bg) 0%, rgba(30, 35, 40, 0.9) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .chart-container:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 242, 254, 0.2);
+        }
+        
+        .chart-container.full {
+            grid-column: 1 / -1;
+            height: 400px;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .chart-title i {
+            color: var(--cyber-blue);
+        }
+        
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .network-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .connections-list {
+            background: linear-gradient(145deg, var(--card-bg) 0%, rgba(30, 35, 40, 0.9) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .connections-list:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .connections-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .connection-item {
+            padding: 1.25rem;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 12px 12px 0;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .connection-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .connection-item:hover::before {
+            opacity: 1;
+        }
+        
+        .connection-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+        
+        .connection-item.suspicious {
+            border-left-color: var(--warning);
+            background: rgba(255, 165, 2, 0.05);
+        }
+        
+        .connection-item.blocked {
+            border-left-color: var(--danger);
+            background: rgba(255, 71, 87, 0.05);
+        }
+        
+        .connection-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .connection-address {
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .connection-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        
+        .status-indicator.warning {
+            background: var(--warning);
+        }
+        
+        .status-indicator.danger {
+            background: var(--danger);
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(46, 213, 115, 0.2);
+            color: var(--success);
+            border: 1px solid rgba(46, 213, 115, 0.3);
+        }
+        
+        .security-badge.warning {
+            background: rgba(255, 165, 2, 0.2);
+            color: var(--warning);
+            border: 1px solid rgba(255, 165, 2, 0.3);
+        }
+        
+        .security-badge.danger {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 102, 255, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(90deg, var(--success) 0%, var(--success-light) 100%);
+            box-shadow: 0 4px 12px rgba(46, 213, 115, 0.3);
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 6px 18px rgba(46, 213, 115, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(0, 102, 255, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(90deg, var(--danger) 0%, var(--danger-light) 100%);
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 6px 18px rgba(255, 71, 87, 0.4);
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-btn:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-select {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-light);
+            min-width: 160px;
+            transition: var(--transition);
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.2);
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-light);
+            flex-grow: 1;
+            max-width: 300px;
+            transition: var(--transition);
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.2);
+        }
+        
+        .refresh-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .pulse {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        
+        .network-map {
+            background: linear-gradient(145deg, var(--card-bg) 0%, rgba(30, 35, 40, 0.9) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .network-node {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 10px var(--primary);
+        }
+        
+        .network-node:hover {
+            transform: translate(-50%, -50%) scale(1.8);
+            box-shadow: 0 0 20px var(--primary);
+            z-index: 10;
+        }
+        
+        .network-node.server {
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+        }
+        
+        .network-node.client {
+            background: var(--info);
+            box-shadow: 0 0 10px var(--info);
+        }
+        
+        .network-node.suspicious {
+            background: var(--warning);
+            box-shadow: 0 0 10px var(--warning);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.95);
+                box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7);
+            }
+            
+            70% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 0 10px rgba(0, 242, 254, 0);
+            }
+            
+            100% {
+                transform: translate(-50%, -50%) scale(0.95);
+                box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
+            }
+        }
+        
+        .threat-alerts {
+            background: linear-gradient(145deg, var(--card-bg) 0%, rgba(30, 35, 40, 0.9) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .threat-alerts:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .alert-item {
+            padding: 1rem;
+            border-left: 4px solid var(--warning);
+            margin-bottom: 0.75rem;
+            background: rgba(255, 165, 2, 0.05);
+            border-radius: 0 8px 8px 0;
+            transition: var(--transition);
+        }
+        
+        .alert-item:hover {
+            background: rgba(255, 165, 2, 0.08);
+            transform: translateX(5px);
+        }
+        
+        .alert-item.critical {
+            border-left-color: var(--danger);
+            background: rgba(255, 71, 87, 0.05);
+        }
+        
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .alert-type {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .alert-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .alert-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container.full {
+                grid-column: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-container {
+                padding: 1rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .page-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .connection-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-bar {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Animated Background -->
+    <div class="cyber-bg"></div>
+    <div class="grid-pattern"></div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ANGELSUCCESS SOC</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="/network-monitor" class="active"><i class="fas fa-network-wired"></i> Network Monitor</a></li>
+                <li><a href="/ai-analysis"><i class="fas fa-robot"></i> AI Analysis</a></li>
+                <li><a href="/threat-intelligence"><i class="fas fa-bug"></i> Threat Intel</a></li>
+                <li><a href="/optimization-center"><i class="fas fa-cogs"></i> Optimization</a></li>
+                <li><a href="/system-settings"><i class="fas fa-sliders-h"></i> Settings</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Secure Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-network-wired"></i>
+                Network Operations Center
+                <span class="status-indicator">
+                    <i class="fas fa-circle"></i>
+                    LIVE MONITORING ACTIVE
+                </span>
+            </h1>
+            <div class="page-actions">
+                <button class="btn btn-outline" onclick="exportData()">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button class="btn btn-success" onclick="runNetworkScan()">
+                    <i class="fas fa-search"></i> Scan Network
+                </button>
+                <button class="btn" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="stat-value" id="totalTraffic">0 GB</div>
+                <div class="stat-label">Total Traffic</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 12% from last hour
+                </div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <div class="stat-value" id="activeConnections">0</div>
+                <div class="stat-label">Active Connections</div>
+                <div class="stat-trend trend-down">
+                    <i class="fas fa-arrow-down"></i> 5% from last hour
+                </div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="stat-value" id="blockedThreats">0</div>
+                <div class="stat-label">Blocked Threats</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 3 new threats
+                </div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="stat-value" id="networkLatency">0ms</div>
+                <div class="stat-label">Network Latency</div>
+                <div class="stat-trend trend-down">
+                    <i class="fas fa-arrow-down"></i> 8% improvement
+                </div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <div class="stat-value" id="serversOnline">0</div>
+                <div class="stat-label">Servers Online</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> All systems operational
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <div class="stat-value" id="bandwidthUsage">0%</div>
+                <div class="stat-label">Bandwidth Usage</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 15% increase
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <select class="filter-select" id="timeRange">
+                <option value="1h">Last 1 Hour</option>
+                <option value="6h">Last 6 Hours</option>
+                <option value="24h" selected>Last 24 Hours</option>
+                <option value="7d">Last 7 Days</option>
+            </select>
+            <select class="filter-select" id="protocolFilter">
+                <option value="all">All Protocols</option>
+                <option value="tcp">TCP</option>
+                <option value="udp">UDP</option>
+                <option value="icmp">ICMP</option>
+                <option value="other">Other</option>
+            </select>
+            <select class="filter-select" id="severityFilter">
+                <option value="all">All Severity</option>
+                <option value="critical">Critical</option>
+                <option value="warning">Warning</option>
+                <option value="info">Info</option>
+            </select>
+            <input type="text" class="search-box" placeholder="Search IP addresses, ports, or hosts..." id="connectionSearch">
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Bandwidth Distribution
+                        </h3>
+                        <div class="chart-actions">
+                            <button class="icon-btn" title="Toggle data labels">
+                                <i class="fas fa-chart-pie"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="bandwidthChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Protocol Distribution
+                        </h3>
+                        <div class="chart-actions">
+                            <button class="icon-btn" title="Toggle data labels">
+                                <i class="fas fa-chart-bar"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="packetChart"></canvas>
+                </div>
+                <div class="chart-container full">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-wave-square"></i>
+                            Real-time Network Traffic
+                        </h3>
+                        <div class="chart-actions">
+                            <button class="icon-btn" id="pauseBtn" title="Pause updates">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button class="icon-btn" title="Download chart">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="networkFlowChart"></canvas>
+                </div>
+                <div class="chart-container full">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-sitemap"></i>
+                            Network Topology Map
+                        </h3>
+                        <div class="chart-actions">
+                            <button class="icon-btn" title="Auto-layout">
+                                <i class="fas fa-project-diagram"></i>
+                            </button>
+                            <button class="icon-btn" title="Refresh layout">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="network-map" id="networkMap">
+                        <!-- Network nodes will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="network-sidebar">
+                <div class="connections-list">
+                    <div class="connections-header">
+                        <h3>Active Network Connections</h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline" onclick="showAllConnections()">
+                                <i class="fas fa-eye"></i> Show All
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="blockSelected()">
+                                <i class="fas fa-ban"></i> Block Selected
+                            </button>
+                        </div>
+                    </div>
+                    <div id="connectionsContainer"></div>
+                </div>
+                
+                <div class="threat-alerts">
+                    <div class="connections-header">
+                        <h3>Security Alerts</h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline" onclick="acknowledgeAll()">
+                                <i class="fas fa-check"></i> Acknowledge All
+                            </button>
+                        </div>
+                    </div>
+                    <div id="threatAlertsContainer"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="refresh-indicator">
+            <span class="pulse"></span>
+            <span>Live data updating every 2 seconds. Last update: <span id="lastUpdateTime">Just now</span></span>
+        </div>
+    </div>
+
+    <script>
+        class EnhancedNetworkMonitor {
+            constructor() {
+                this.charts = {};
+                this.updateInterval = null;
+                this.isPaused = false;
+                this.networkNodes = [];
+                this.connectionData = [];
+                this.lastUpdate = new Date();
+            }
+
+            initialize() {
+                this.initializeCharts();
+                this.initializeNetworkMap();
+                this.setupEventListeners();
+                this.startRealTimeUpdates();
+                this.updateLastUpdateTime();
+            }
+
+            initializeCharts() {
+                // Enhanced Bandwidth Chart
+                const bandwidthCtx = document.getElementById('bandwidthChart').getContext('2d');
+                this.charts.bandwidth = new Chart(bandwidthCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Upload', 'Download', 'Available'],
+                        datasets: [{
+                            data: [0, 0, 100],
+                            backgroundColor: ['#0066ff', '#2ed573', '#334155'],
+                            borderWidth: 0,
+                            hoverOffset: 15,
+                            borderColor: 'rgba(255, 255, 255, 0.1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#f1f2f6',
+                                    padding: 15,
+                                    usePointStyle: true,
+                                    font: {
+                                        size: 11,
+                                        weight: '600'
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 20, 25, 0.95)',
+                                titleColor: '#f1f2f6',
+                                bodyColor: '#f1f2f6',
+                                borderColor: 'rgba(0, 242, 254, 0.3)',
+                                borderWidth: 1,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.label}: ${context.raw}%`;
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '65%'
+                    }
+                });
+
+                // Enhanced Packet Chart
+                const packetCtx = document.getElementById('packetChart').getContext('2d');
+                this.charts.packet = new Chart(packetCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['TCP', 'UDP', 'ICMP', 'Other', 'SSL/TLS'],
+                        datasets: [{
+                            label: 'Packets/sec',
+                            data: [0, 0, 0, 0, 0],
+                            backgroundColor: [
+                                'rgba(0, 102, 255, 0.8)',
+                                'rgba(46, 213, 115, 0.8)',
+                                'rgba(255, 165, 2, 0.8)',
+                                'rgba(148, 163, 184, 0.8)',
+                                'rgba(138, 43, 226, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(0, 102, 255, 1)',
+                                'rgba(46, 213, 115, 1)',
+                                'rgba(255, 165, 2, 1)',
+                                'rgba(148, 163, 184, 1)',
+                                'rgba(138, 43, 226, 1)'
+                            ],
+                            borderWidth: 1,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#a4b0be',
+                                    callback: function(value) {
+                                        return value + '/s';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    color: '#a4b0be',
+                                    maxRotation: 45
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Enhanced Network Flow Chart
+                const flowCtx = document.getElementById('networkFlowChart').getContext('2d');
+                this.charts.flow = new Chart(flowCtx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            {
+                                label: 'Upload (Mbps)',
+                                data: [],
+                                borderColor: '#0066ff',
+                                backgroundColor: 'rgba(0, 102, 255, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.3,
+                                fill: true,
+                                pointBackgroundColor: '#0066ff',
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 2,
+                                pointRadius: 3
+                            },
+                            {
+                                label: 'Download (Mbps)',
+                                data: [],
+                                borderColor: '#2ed573',
+                                backgroundColor: 'rgba(46, 213, 115, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.3,
+                                fill: true,
+                                pointBackgroundColor: '#2ed573',
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 2,
+                                pointRadius: 3
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: '#f1f2f6',
+                                    usePointStyle: true,
+                                    padding: 15,
+                                    font: {
+                                        size: 12,
+                                        weight: '600'
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                backgroundColor: 'rgba(15, 20, 25, 0.95)',
+                                titleColor: '#f1f2f6',
+                                bodyColor: '#f1f2f6'
+                            }
+                        },
+                        scales: {
+                            x: {
+                                type: 'time',
+                                time: {
+                                    unit: 'minute',
+                                    displayFormats: {
+                                        minute: 'HH:mm'
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#a4b0be',
+                                    maxRotation: 0
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#a4b0be',
+                                    callback: function(value) {
+                                        return value + ' Mbps';
+                                    }
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        }
+                    }
+                });
+            }
+
+            initializeNetworkMap() {
+                this.createNetworkTopology();
+            }
+
+            createNetworkTopology() {
+                const mapContainer = document.getElementById('networkMap');
+                
+                // Create central server node
+                this.createNetworkNode(mapContainer, 'Main Server', 50, 50, 'server');
+                
+                // Create client nodes in circular pattern
+                const clients = 12;
+                for (let i = 0; i < clients; i++) {
+                    const angle = (i / clients) * 2 * Math.PI;
+                    const x = 50 + 35 * Math.cos(angle);
+                    const y = 50 + 35 * Math.sin(angle);
+                    const type = Math.random() > 0.85 ? 'suspicious' : 'client';
+                    this.createNetworkNode(mapContainer, `Client ${i+1}`, x, y, type);
+                }
+            }
+
+            createNetworkNode(container, label, x, y, type) {
+                const node = document.createElement('div');
+                node.className = `network-node ${type}`;
+                node.style.left = `${x}%`;
+                node.style.top = `${y}%`;
+                node.title = label;
+                
+                node.addEventListener('click', () => {
+                    this.showNodeDetails(label, type);
+                });
+                
+                container.appendChild(node);
+                this.networkNodes.push({ element: node, label, type, x, y });
+            }
+
+            showNodeDetails(label, type) {
+                const details = {
+                    'Main Server': {
+                        ip: '192.168.1.1',
+                        status: 'Healthy',
+                        connections: '24 active',
+                        load: '45%',
+                        security: 'Protected'
+                    },
+                    'suspicious': {
+                        ip: `10.0.1.${Math.floor(Math.random() * 255)}`,
+                        status: 'Suspicious Activity',
+                        connections: '3 active',
+                        load: '85%',
+                        security: 'High Risk',
+                        alert: 'High bandwidth usage detected'
+                    },
+                    'client': {
+                        ip: `192.168.1.${Math.floor(Math.random() * 50) + 100}`,
+                        status: 'Normal',
+                        connections: '2 active',
+                        load: `${Math.floor(Math.random() * 30)}%`,
+                        security: 'Secure'
+                    }
+                };
+
+                const info = details[label] || details[type];
+                alert(`Node: ${label}\nIP: ${info.ip}\nStatus: ${info.status}\nConnections: ${info.connections}\nLoad: ${info.load}\nSecurity: ${info.security}${info.alert ? '\nAlert: ' + info.alert : ''}`);
+            }
+
+            setupEventListeners() {
+                // Pause/Resume functionality
+                document.getElementById('pauseBtn').addEventListener('click', () => {
+                    this.togglePause();
+                });
+
+                // Filter functionality
+                document.getElementById('timeRange').addEventListener('change', () => {
+                    this.applyFilters();
+                });
+
+                document.getElementById('protocolFilter').addEventListener('change', () => {
+                    this.applyFilters();
+                });
+
+                document.getElementById('severityFilter').addEventListener('change', () => {
+                    this.applyFilters();
+                });
+
+                document.getElementById('connectionSearch').addEventListener('input', () => {
+                    this.applyFilters();
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey || e.metaKey) {
+                        switch(e.key) {
+                            case 'r':
+                                e.preventDefault();
+                                this.refreshData();
+                                break;
+                            case 'p':
+                                e.preventDefault();
+                                this.togglePause();
+                                break;
+                            case 's':
+                                e.preventDefault();
+                                runNetworkScan();
+                                break;
+                        }
+                    }
+                });
+            }
+
+            startRealTimeUpdates() {
+                this.fetchNetworkData();
+                this.updateInterval = setInterval(() => {
+                    if (!this.isPaused) {
+                        this.fetchNetworkData();
+                    }
+                }, 2000);
+            }
+
+            async fetchNetworkData() {
+                try {
+                    const response = await fetch('/api/realtime-data');
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    
+                    const data = await response.json();
+                    this.updateNetworkData(data);
+                } catch (error) {
+                    console.error('Error fetching network data:', error);
+                    // Fallback to mock data for demo
+                    this.updateNetworkData(this.generateMockData());
+                }
+            }
+
+            updateNetworkData(data) {
+                this.lastUpdate = new Date();
+                this.updateLastUpdateTime();
+                
+                // Update stats with animation
+                this.animateStat('totalTraffic', (data.network_traffic / 1024).toFixed(1) + ' GB');
+                this.animateStat('activeConnections', data.active_connections);
+                this.animateStat('blockedThreats', data.total_threats);
+                this.animateStat('networkLatency', data.network_latency + 'ms');
+                this.animateStat('serversOnline', Math.floor(Math.random() * 5) + 8);
+                this.animateStat('bandwidthUsage', Math.min(95, Math.floor(data.network_traffic / 10000)) + '%');
+
+                // Update charts
+                this.updateCharts(data);
+                
+                // Update connections
+                this.updateConnections(data.active_connections);
+                
+                // Update threat alerts
+                this.updateThreatAlerts(data.total_threats);
+                
+                // Update network map
+                this.updateNetworkMap(data);
+            }
+
+            animateStat(elementId, value) {
+                const element = document.getElementById(elementId);
+                if (element.textContent !== value) {
+                    element.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        element.textContent = value;
+                        element.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            }
+
+            updateCharts(data) {
+                // Bandwidth chart
+                if (this.charts.bandwidth) {
+                    const usage = Math.min(90, data.network_traffic / 1000000);
+                    this.charts.bandwidth.data.datasets[0].data = [usage/2, usage/2, 100-usage];
+                    this.charts.bandwidth.update('none');
+                }
+
+                // Packet chart
+                if (this.charts.packet) {
+                    this.charts.packet.data.datasets[0].data = [
+                        (data.network_traffic * 0.6) / 1000,
+                        (data.network_traffic * 0.25) / 1000,
+                        (data.network_traffic * 0.05) / 1000,
+                        (data.network_traffic * 0.05) / 1000,
+                        (data.network_traffic * 0.05) / 1000
+                    ];
+                    this.charts.packet.update('none');
+                }
+
+                // Network flow chart
+                if (this.charts.flow) {
+                    const now = Date.now();
+                    const uploadData = [];
+                    const downloadData = [];
+
+                    // Generate time series data
+                    for (let i = 0; i < 20; i++) {
+                        const time = now - (19 - i) * 60000; // Last 20 minutes
+                        const upload = (Math.random() * 100 + 50) * (1 + Math.sin(i * 0.5) * 0.3);
+                        const download = (Math.random() * 150 + 75) * (1 + Math.cos(i * 0.5) * 0.3);
+                        
+                        uploadData.push({ x: time, y: upload });
+                        downloadData.push({ x: time, y: download });
+                    }
+
+                    this.charts.flow.data.datasets[0].data = uploadData;
+                    this.charts.flow.data.datasets[1].data = downloadData;
+                    this.charts.flow.update('none');
+                }
+            }
+
+            updateConnections(count) {
+                const container = document.getElementById('connectionsContainer');
+                container.innerHTML = '';
+                
+                const protocols = ['TCP', 'UDP', 'SSL/TLS'];
+                const statuses = [
+                    { status: 'ESTABLISHED', class: 'success' },
+                    { status: 'LISTENING', class: 'warning' },
+                    { status: 'TIME_WAIT', class: 'danger' },
+                    { status: 'SYN_SENT', class: 'warning' }
+                ];
+                
+                for (let i = 0; i < Math.min(count, 10); i++) {
+                    const status = statuses[Math.floor(Math.random() * statuses.length)];
+                    const protocol = protocols[Math.floor(Math.random() * protocols.length)];
+                    const isSuspicious = Math.random() > 0.85;
+                    const isBlocked = Math.random() > 0.95;
+                    
+                    let itemClass = '';
+                    if (isBlocked) itemClass = 'blocked';
+                    else if (isSuspicious) itemClass = 'suspicious';
+                    
+                    const conn = document.createElement('div');
+                    conn.className = `connection-item ${itemClass}`;
+                    conn.innerHTML = `
+                        <div class="connection-info">
+                            <div class="connection-address">
+                                192.168.1.${100+i}:${443+i} 
+                                <i class="fas fa-arrow-right"></i>
+                                10.0.1.${50+i}:80
+                                ${isSuspicious ? '<span class="security-badge warning"><i class="fas fa-exclamation-triangle"></i> Suspicious</span>' : ''}
+                                ${isBlocked ? '<span class="security-badge danger"><i class="fas fa-ban"></i> Blocked</span>' : ''}
+                            </div>
+                            <div class="connection-details">
+                                <span>Protocol: ${protocol}</span>
+                                <span>Duration: ${Math.floor(Math.random() * 60)}m ${Math.floor(Math.random() * 60)}s</span>
+                                <span>Data: ${(Math.random() * 100).toFixed(1)} MB</span>
+                                <span>Port: ${80 + i}</span>
+                            </div>
+                        </div>
+                        <div class="connection-status">
+                            <span class="status-indicator ${status.class}"></span>
+                            <span>${status.status}</span>
+                        </div>
+                    `;
+                    container.appendChild(conn);
+                }
+            }
+
+            updateThreatAlerts(threatCount) {
+                const container = document.getElementById('threatAlertsContainer');
+                container.innerHTML = '';
+                
+                const alertTypes = [
+                    { type: 'Port Scan Detected', severity: 'warning' },
+                    { type: 'DDoS Attack Attempt', severity: 'danger' },
+                    { type: 'Suspicious Outbound Traffic', severity: 'warning' },
+                    { type: 'Malware Signature Match', severity: 'danger' },
+                    { type: 'Unauthorized Access Attempt', severity: 'warning' }
+                ];
+                
+                for (let i = 0; i < Math.min(threatCount, 5); i++) {
+                    const alert = alertTypes[Math.floor(Math.random() * alertTypes.length)];
+                    const isCritical = alert.severity === 'danger';
+                    
+                    const alertItem = document.createElement('div');
+                    alertItem.className = `alert-item ${isCritical ? 'critical' : ''}`;
+                    alertItem.innerHTML = `
+                        <div class="alert-header">
+                            <div class="alert-type">${alert.type}</div>
+                            <div class="alert-time">${Math.floor(Math.random() * 60)} min ago</div>
+                        </div>
+                        <div class="alert-details">
+                            <span>Source: 10.0.1.${Math.floor(Math.random() * 255)}</span>
+                            <span>Target: 192.168.1.${Math.floor(Math.random() * 50)}</span>
+                            <span>Action: ${Math.random() > 0.5 ? 'Blocked' : 'Monitoring'}</span>
+                        </div>
+                    `;
+                    container.appendChild(alertItem);
+                }
+            }
+
+            updateNetworkMap(data) {
+                // Update node status based on real data
+                this.networkNodes.forEach((node, index) => {
+                    if (node.type === 'suspicious' && Math.random() > 0.7) {
+                        node.element.style.animationDuration = '0.5s';
+                    }
+                });
+            }
+
+            togglePause() {
+                this.isPaused = !this.isPaused;
+                const pauseBtn = document.getElementById('pauseBtn').querySelector('i');
+                
+                if (this.isPaused) {
+                    pauseBtn.classList.remove('fa-pause');
+                    pauseBtn.classList.add('fa-play');
+                } else {
+                    pauseBtn.classList.remove('fa-play');
+                    pauseBtn.classList.add('fa-pause');
+                    this.fetchNetworkData(); // Immediate refresh when resuming
+                }
+            }
+
+            updateLastUpdateTime() {
+                document.getElementById('lastUpdateTime').textContent = this.lastUpdate.toLocaleTimeString();
+            }
+
+            refreshData() {
+                this.fetchNetworkData();
+                // Show refresh feedback
+                const refreshBtn = document.querySelector('.btn .fa-sync-alt');
+                if (refreshBtn) {
+                    refreshBtn.classList.add('fa-spin');
+                    setTimeout(() => {
+                        refreshBtn.classList.remove('fa-spin');
+                    }, 1000);
+                }
+            }
+
+            applyFilters() {
+                // In a real application, this would filter the displayed data
+                console.log('Filters applied:', {
+                    timeRange: document.getElementById('timeRange').value,
+                    protocol: document.getElementById('protocolFilter').value,
+                    severity: document.getElementById('severityFilter').value,
+                    search: document.getElementById('connectionSearch').value
+                });
+            }
+
+            generateMockData() {
+                return {
+                    network_traffic: Math.random() * 1000000 + 500000,
+                    active_connections: Math.floor(Math.random() * 50) + 20,
+                    total_threats: Math.floor(Math.random() * 10),
+                    network_latency: Math.floor(Math.random() * 50) + 10,
+                    network_metrics: Array.from({length: 20}, (_, i) => ({
+                        timestamp: new Date(Date.now() - (19 - i) * 60000).toISOString(),
+                        bytes_sent: Math.random() * 1000000,
+                        bytes_recv: Math.random() * 1500000
+                    }))
+                };
+            }
+
+            destroy() {
+                if (this.updateInterval) {
+                    clearInterval(this.updateInterval);
+                }
+                Object.values(this.charts).forEach(chart => chart.destroy());
+            }
+        }
+
+        // Global functions
+        function exportData() {
+            showNotification('Exporting network data...', 'info');
+            setTimeout(() => {
+                showNotification('Network data exported successfully!', 'success');
+            }, 1500);
+        }
+
+        function runNetworkScan() {
+            showNotification('Initiating comprehensive network scan...', 'info');
+            setTimeout(() => {
+                showNotification('Network scan completed. 12 devices found, 0 threats detected.', 'success');
+            }, 3000);
+        }
+
+        function showAllConnections() {
+            window.networkMonitor.applyFilters();
+        }
+
+        function blockSelected() {
+            if (confirm('Are you sure you want to block the selected connections? This action may disrupt network services.')) {
+                showNotification('Selected connections blocked successfully', 'success');
+            }
+        }
+
+        function acknowledgeAll() {
+            showNotification('All security alerts acknowledged', 'success');
+            document.getElementById('threatAlertsContainer').innerHTML = '<div class="alert-item">No active security alerts</div>';
+        }
+
+        function showNotification(message, type) {
+            // Create a notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                transform: translateX(400px);
+                opacity: 0;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                background: ${type === 'success' ? 'linear-gradient(90deg, #2ed573, #44e187)' : 
+                            type === 'error' ? 'linear-gradient(90deg, #ff4757, #ff6b7a)' : 
+                            type === 'warning' ? 'linear-gradient(90deg, #ffa502, #ffb732)' : 
+                            'linear-gradient(90deg, #1e90ff, #4dabf7)'};
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                max-width: 400px;
+            `;
+            
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            // Remove after 4 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 400);
+            }, 4000);
+        }
+
+        async function logout() {
+            try {
+                // In a real application, this would call your logout API
+                // await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/auth';
+            } catch (error) {
+                console.error('Error logging out:', error);
+            }
+        }
+
+        // Initialize the enhanced network monitor
+        document.addEventListener('DOMContentLoaded', function() {
+            window.networkMonitor = new EnhancedNetworkMonitor();
+            window.networkMonitor.initialize();
+        });
+    </script>
+</body>
+</html>

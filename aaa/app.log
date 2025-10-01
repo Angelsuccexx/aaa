@@ -1,0 +1,50 @@
+2025-09-30 23:24:32,892 ERROR CyberSecurityAI Database connection error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:24:32,955 ERROR CyberSecurityAI Database initialization error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:24:33,004 INFO werkzeug [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.126.253.235:5000
+2025-09-30 23:24:33,006 INFO werkzeug [33mPress CTRL+C to quit[0m
+2025-09-30 23:24:33,050 INFO werkzeug  * Restarting with watchdog (windowsapi)
+2025-09-30 23:24:40,251 ERROR CyberSecurityAI Database connection error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:24:40,253 ERROR CyberSecurityAI Database initialization error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:24:40,274 WARNING werkzeug  * Debugger is active!
+2025-09-30 23:24:40,281 INFO werkzeug  * Debugger PIN: 791-668-150
+2025-09-30 23:25:05,040 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:25:05] "GET / HTTP/1.1" 200 -
+2025-09-30 23:25:15,059 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:25:15] "GET /auth HTTP/1.1" 200 -
+2025-09-30 23:25:27,018 ERROR CyberSecurityAI Database connection error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:25:27,021 ERROR CyberSecurityAI Login error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:25:27,024 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:25:27] "[35m[1mPOST /api/auth/login HTTP/1.1[0m" 500 -
+2025-09-30 23:25:33,525 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:25:33] "GET / HTTP/1.1" 200 -
+2025-09-30 23:25:42,164 ERROR CyberSecurityAI Database connection error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:25:42,168 ERROR CyberSecurityAI Free access error: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Socket is not connected (0x00002749/10057)
+could not send SSL negotiation packet: Socket is not connected (0x00002749/10057)
+2025-09-30 23:25:42,171 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:25:42] "[32mGET /free-access HTTP/1.1[0m" 302 -
+2025-09-30 23:25:42,182 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:25:42] "GET /auth HTTP/1.1" 200 -
+2025-09-30 23:26:28,449 ERROR CyberSecurityAI Registration error: 1 validation error for UserRegistration
+full_name
+  Field required [type=missing, input_value={'fullName': 'angel chris...assword': '19031995Az@'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.4/v/missing
+2025-09-30 23:26:28,450 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:26:28] "[35m[1mPOST /api/auth/register HTTP/1.1[0m" 500 -
+2025-09-30 23:26:50,996 ERROR CyberSecurityAI Registration error: 1 validation error for UserRegistration
+full_name
+  Field required [type=missing, input_value={'fullName': 'angel chris...assword': '19031995Az@'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.4/v/missing
+2025-09-30 23:26:50,997 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:26:50] "[35m[1mPOST /api/auth/register HTTP/1.1[0m" 500 -
+2025-09-30 23:26:56,813 ERROR CyberSecurityAI Registration error: 1 validation error for UserRegistration
+full_name
+  Field required [type=missing, input_value={'fullName': 'angel chris...assword': '19031995Az@'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.4/v/missing
+2025-09-30 23:26:56,816 INFO werkzeug 127.0.0.1 - - [30/Sep/2025 23:26:56] "[35m[1mPOST /api/auth/register HTTP/1.1[0m" 500 -
+2025-09-30 23:33:59,122 INFO werkzeug  * Detected change in 'C:\\aaa\\app.py', reloading
+2025-09-30 23:33:59,183 INFO werkzeug  * Detected change in 'C:\\aaa\\app.py', reloading
+2025-09-30 23:33:59,205 INFO werkzeug  * Detected change in 'C:\\aaa\\app.py', reloading
+2025-09-30 23:34:00,520 INFO werkzeug  * Restarting with watchdog (windowsapi)
+2025-09-30 23:50:38,319 INFO werkzeug  * Restarting with watchdog (windowsapi)

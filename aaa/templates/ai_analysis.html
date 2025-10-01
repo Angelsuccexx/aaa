@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Operations Center | ANGELSUCCESS Cybersecurity</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.4/build/global/luxon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --success: #059669;
+            --info: #0891b2;
+            --cyber-blue: #00d9ff;
+            --cyber-green: #00ff88;
+            --dark: #1f2937;
+            --dark-light: #374151;
+            --darker: #0f172a;
+            --text-light: #e5e7eb;
+            --text-muted: #9ca3af;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --card-border: rgba(51, 65, 85, 0.5);
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --glow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker), #1a2332);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .navbar {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--cyber-blue);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+        
+        .logo span {
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--cyber-blue);
+            background: rgba(96, 165, 250, 0.1);
+        }
+        
+        .nav-links a.active {
+            color: var(--cyber-blue);
+            background: rgba(96, 165, 250, 0.15);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background: var(--cyber-blue);
+            border-radius: 1px;
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--success);
+            background: rgba(5, 150, 105, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+        
+        .page-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .ai-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .overview-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .overview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .overview-card.success::before {
+            background: var(--success);
+        }
+        
+        .overview-card.warning::before {
+            background: var(--warning);
+        }
+        
+        .overview-card.danger::before {
+            background: var(--danger);
+        }
+        
+        .overview-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        .overview-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .overview-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .overview-trend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .trend-up {
+            color: var(--success);
+        }
+        
+        .trend-down {
+            color: var(--danger);
+        }
+        
+        .ai-models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .model-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .model-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+        
+        .model-card.supervised::before {
+            background: var(--primary);
+        }
+        
+        .model-card.unsupervised::before {
+            background: var(--warning);
+        }
+        
+        .model-card.ensemble::before {
+            background: var(--success);
+        }
+        
+        .model-card.deep-learning::before {
+            background: var(--info);
+        }
+        
+        .model-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .model-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .model-icon {
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+        
+        .model-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(5, 150, 105, 0.2);
+            color: var(--success);
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+        
+        .model-status.warning {
+            background: rgba(217, 119, 6, 0.2);
+            color: var(--warning);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+        }
+        
+        .model-status.danger {
+            background: rgba(220, 38, 38, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        .model-status.training {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .model-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .metric-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .training-progress {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+        
+        .training-progress:hover {
+            box-shadow: var(--shadow);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background: #334155;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            transition: width 0.5s ease;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+        }
+        
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 20px 0;
+            }
+        }
+        
+        .progress-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .progress-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .progress-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .chart-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            height: 400px;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+        
+        .chart-container:hover {
+            box-shadow: var(--shadow);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .chart-title i {
+            color: var(--cyber-blue);
+        }
+        
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), var(--success-light));
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, var(--success-light), var(--success));
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), var(--warning-light));
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(135deg, var(--warning-light), var(--warning));
+        }
+        
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        
+        .icon-btn:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .refresh-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        
+        .mlops-pipeline {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(20px);
+        }
+        
+        .pipeline-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .pipeline-step {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .pipeline-step:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+        
+        .pipeline-step.active {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .step-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--cyber-blue);
+        }
+        
+        .step-label {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .step-status {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .ai-models-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pipeline-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-container {
+                padding: 1rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .page-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .model-metrics {
+                grid-template-columns: 1fr;
+            }
+            
+            .pipeline-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="cyber-bg"></div>
+    <div class="grid-pattern"></div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ANGELSUCCESS SOC</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="/network-monitor"><i class="fas fa-network-wired"></i> Network Monitor</a></li>
+                <li><a href="/ai-analysis" class="active"><i class="fas fa-robot"></i> AI Analysis</a></li>
+                <li><a href="/threat-intelligence"><i class="fas fa-bug"></i> Threat Intel</a></li>
+                <li><a href="/optimization-center"><i class="fas fa-cogs"></i> Optimization</a></li>
+                <li><a href="/system-settings"><i class="fas fa-sliders-h"></i> Settings</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Secure Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-robot"></i>
+                AI Operations Center
+                <span class="status-indicator">
+                    <i class="fas fa-circle"></i>
+                    MLOps ACTIVE
+                </span>
+            </h1>
+            <div class="page-actions">
+                <button class="btn btn-outline" onclick="exportAIData()">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button class="btn btn-primary" onclick="refreshAIData()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+        
+        <div class="ai-overview-grid">
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="overview-value" id="totalModels">4</div>
+                <div class="overview-label">Active Models</div>
+                <div class="overview-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> +1 this week
+                </div>
+            </div>
+            <div class="overview-card success">
+                <div class="overview-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="overview-value" id="avgAccuracy">0%</div>
+                <div class="overview-label">Average Accuracy</div>
+                <div class="overview-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 2.3% improvement
+                </div>
+            </div>
+            <div class="overview-card warning">
+                <div class="overview-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="overview-value" id="trainingTime">0h</div>
+                <div class="overview-label">Training Time</div>
+                <div class="overview-trend trend-down">
+                    <i class="fas fa-arrow-down"></i> 15% faster
+                </div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="overview-value" id="dataProcessed">0GB</div>
+                <div class="overview-label">Data Processed</div>
+                <div class="overview-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 12.5GB today
+                </div>
+            </div>
+        </div>
+        
+        <div class="ai-models-grid">
+            <div class="model-card supervised">
+                <div class="model-header">
+                    <h3 class="model-title">
+                        <i class="fas fa-graduation-cap model-icon"></i>
+                        Supervised Learning
+                    </h3>
+                    <div class="model-status">
+                        <i class="fas fa-circle"></i>
+                        Active
+                    </div>
+                </div>
+                <div class="stat-value" id="supervisedAccuracy">0%</div>
+                <div class="model-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Accuracy</span>
+                        <span class="metric-value" id="supervisedAcc">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Precision</span>
+                        <span class="metric-value" id="supervisedPrecision">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Recall</span>
+                        <span class="metric-value" id="supervisedRecall">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">F1-Score</span>
+                        <span class="metric-value" id="supervisedF1">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="model-card unsupervised">
+                <div class="model-header">
+                    <h3 class="model-title">
+                        <i class="fas fa-project-diagram model-icon"></i>
+                        Unsupervised Learning
+                    </h3>
+                    <div class="model-status training">
+                        <i class="fas fa-circle"></i>
+                        Training
+                    </div>
+                </div>
+                <div class="stat-value" id="unsupervisedAccuracy">0%</div>
+                <div class="model-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Anomaly Detection</span>
+                        <span class="metric-value" id="unsupervisedAnomaly">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Clustering Accuracy</span>
+                        <span class="metric-value" id="unsupervisedClustering">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Silhouette Score</span>
+                        <span class="metric-value" id="unsupervisedSilhouette">0.0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Data Coverage</span>
+                        <span class="metric-value" id="unsupervisedCoverage">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="model-card ensemble">
+                <div class="model-header">
+                    <h3 class="model-title">
+                        <i class="fas fa-layer-group model-icon"></i>
+                        Ensemble Model
+                    </h3>
+                    <div class="model-status">
+                        <i class="fas fa-circle"></i>
+                        Active
+                    </div>
+                </div>
+                <div class="stat-value" id="ensembleAccuracy">0%</div>
+                <div class="model-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Voting Confidence</span>
+                        <span class="metric-value" id="ensembleConfidence">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Overall Performance</span>
+                        <span class="metric-value" id="ensemblePerformance">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Model Agreement</span>
+                        <span class="metric-value" id="ensembleAgreement">0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Error Reduction</span>
+                        <span class="metric-value" id="ensembleErrorReduction">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-card deep-learning">
+                <div class="model-header">
+                    <h3 class="model-title">
+                        <i class="fas fa-network-wired model-icon"></i>
+                        Deep Learning
+                    </h3>
+                    <div class="model-status warning">
+                        <i class="fas fa-circle"></i>
+                        Optimizing
+                    </div>
+                </div>
+                <div class="stat-value" id="deepLearningAccuracy">0%</div>
+                <div class="model-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Neural Network</span>
+                        <span class="metric-value" id="deepLearningNN">LSTM</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Learning Rate</span>
+                        <span class="metric-value" id="deepLearningLR">0.001</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Batch Size</span>
+                        <span class="metric-value" id="deepLearningBatch">64</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Epochs</span>
+                        <span class="metric-value" id="deepLearningEpochs">100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mlops-pipeline">
+            <div class="progress-header">
+                <h3><i class="fas fa-project-diagram"></i> MLOps Pipeline</h3>
+                <div>
+                    <button class="btn btn-success" onclick="startAITraining()">
+                        <i class="fas fa-play"></i> Start Training
+                    </button>
+                    <button class="btn btn-outline" onclick="pauseAITraining()">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                </div>
+            </div>
+            <div class="pipeline-steps">
+                <div class="pipeline-step active">
+                    <div class="step-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="step-label">Data Collection</div>
+                    <div class="step-status">Processing</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <div class="step-label">Data Preprocessing</div>
+                    <div class="step-status">Ready</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="step-label">Feature Engineering</div>
+                    <div class="step-status">Pending</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="step-label">Model Training</div>
+                    <div class="step-status">Pending</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="step-label">Model Evaluation</div>
+                    <div class="step-status">Pending</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="step-label">Deployment</div>
+                    <div class="step-status">Pending</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="training-progress">
+            <div class="progress-header">
+                <h3><i class="fas fa-cogs"></i> AI Training Progress</h3>
+                <div>
+                    <span class="model-status training">
+                        <i class="fas fa-circle"></i>
+                        Active Training
+                    </span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="trainingProgress" style="width: 0%"></div>
+            </div>
+            <div class="progress-info">
+                <div class="progress-item">
+                    <span class="progress-label">Training Cycle</span>
+                    <span class="progress-value" id="trainingCycle">0</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Training Samples</span>
+                    <span class="progress-value" id="trainingSamples">0</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Epoch</span>
+                    <span class="progress-value" id="trainingEpoch">0/100</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Loss</span>
+                    <span class="progress-value" id="trainingLoss">0.000</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Learning Rate</span>
+                    <span class="progress-value" id="trainingLR">0.001</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Batch Size</span>
+                    <span class="progress-value" id="trainingBatch">64</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3 class="chart-title">
+                    <i class="fas fa-chart-radar"></i>
+                    Model Performance Comparison
+                </h3>
+                <div class="chart-actions">
+                    <button class="icon-btn" title="Toggle chart type">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                    <button class="icon-btn" title="Download chart">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <canvas id="modelComparisonChart"></canvas>
+        </div>
+        
+        <div class="refresh-indicator">
+            <span class="pulse"></span>
+            <span>AI data updating every 3 seconds</span>
+        </div>
+    </div>
+
+    <script>
+        class AIAnalysis {
+            constructor() {
+                this.charts = {};
+                this.isTraining = false;
+                this.trainingProgress = 0;
+                this.currentPipelineStep = 0;
+            }
+
+            initialize() {
+                this.initializeCharts();
+                this.setupEventListeners();
+                this.startRealTimeUpdates();
+                this.animatePipeline();
+            }
+
+            initializeCharts() {
+                const ctx = document.getElementById('modelComparisonChart').getContext('2d');
+                this.charts.modelComparison = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Accuracy', 'Precision', 'Recall', 'Speed', 'Reliability', 'Scalability', 'Robustness'],
+                        datasets: [
+                            {
+                                label: 'Supervised',
+                                data: [0, 0, 0, 0, 0, 0, 0],
+                                borderColor: '#2563eb',
+                                backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                                borderWidth: 3,
+                                pointBackgroundColor: '#2563eb',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: '#2563eb',
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Unsupervised',
+                                data: [0, 0, 0, 0, 0, 0, 0],
+                                borderColor: '#d97706',
+                                backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                                borderWidth: 3,
+                                pointBackgroundColor: '#d97706',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: '#d97706',
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Ensemble',
+                                data: [0, 0, 0, 0, 0, 0, 0],
+                                borderColor: '#059669',
+                                backgroundColor: 'rgba(5, 150, 105, 0.2)',
+                                borderWidth: 3,
+                                pointBackgroundColor: '#059669',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: '#059669',
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Deep Learning',
+                                data: [0, 0, 0, 0, 0, 0, 0],
+                                borderColor: '#0891b2',
+                                backgroundColor: 'rgba(8, 145, 178, 0.2)',
+                                borderWidth: 3,
+                                pointBackgroundColor: '#0891b2',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: '#0891b2',
+                                pointRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    color: '#9ca3af',
+                                    backdropColor: 'transparent',
+                                    stepSize: 20
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                angleLines: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                pointLabels: {
+                                    color: '#e5e7eb',
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: '#e5e7eb',
+                                    usePointStyle: true,
+                                    padding: 15,
+                                    font: {
+                                        size: 11
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(30, 41, 59, 0.95)',
+                                titleColor: '#e5e7eb',
+                                bodyColor: '#e5e7eb',
+                                borderColor: 'rgba(59, 130, 246, 0.3)',
+                                borderWidth: 1,
+                                padding: 12,
+                                boxPadding: 6
+                            }
+                        }
+                    }
+                });
+            }
+
+            setupEventListeners() {
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey || e.metaKey) {
+                        switch(e.key) {
+                            case 'r':
+                                e.preventDefault();
+                                this.refreshAIData();
+                                break;
+                            case 't':
+                                e.preventDefault();
+                                this.startAITraining();
+                                break;
+                            case 'p':
+                                e.preventDefault();
+                                this.pauseAITraining();
+                                break;
+                        }
+                    }
+                });
+
+                // Chart type toggle
+                document.querySelector('.fa-exchange-alt').closest('.icon-btn').addEventListener('click', () => {
+                    this.toggleChartType();
+                });
+            }
+
+            startRealTimeUpdates() {
+                this.fetchAIData();
+                setInterval(() => {
+                    this.fetchAIData();
+                }, 3000);
+            }
+
+            async fetchAIData() {
+                try {
+                    const response = await fetch('/api/realtime-data');
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    
+                    const data = await response.json();
+                    this.updateAIAnalysis(data);
+                } catch (error) {
+                    console.error('Error fetching AI data:', error);
+                    // Fallback to mock data for demo
+                    this.updateAIAnalysis(this.generateMockData());
+                }
+            }
+
+            updateAIAnalysis(data) {
+                // Update overview stats with animation
+                this.animateValue('avgAccuracy', ((data.ai_models.supervised_accuracy + data.ai_models.unsupervised_accuracy + data.ai_models.ensemble_accuracy) / 3 * 100).toFixed(1) + '%');
+                
+                // Update model accuracies
+                this.animateValue('supervisedAccuracy', (data.ai_models.supervised_accuracy * 100).toFixed(1) + '%');
+                this.animateValue('unsupervisedAccuracy', (data.ai_models.unsupervised_accuracy * 100).toFixed(1) + '%');
+                this.animateValue('ensembleAccuracy', (data.ai_models.ensemble_accuracy * 100).toFixed(1) + '%');
+                this.animateValue('deepLearningAccuracy', (data.ai_models.ensemble_accuracy * 98).toFixed(1) + '%'); // Mock for deep learning
+
+                // Update detailed metrics
+                this.updateModelMetrics(data);
+
+                // Update training data
+                this.updateTrainingProgress(data);
+
+                // Update comparison chart
+                this.updateComparisonChart(data);
+
+                // Update pipeline animation
+                this.updatePipeline(data);
+            }
+
+            animateValue(elementId, value) {
+                const element = document.getElementById(elementId);
+                if (element.textContent !== value) {
+                    element.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        element.textContent = value;
+                        element.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            }
+
+            updateModelMetrics(data) {
+                // Supervised metrics
+                document.getElementById('supervisedAcc').textContent = (data.ai_models.supervised_accuracy * 100).toFixed(1) + '%';
+                document.getElementById('supervisedPrecision').textContent = (data.ai_models.supervised_accuracy * 95).toFixed(1) + '%';
+                document.getElementById('supervisedRecall').textContent = (data.ai_models.supervised_accuracy * 92).toFixed(1) + '%';
+                document.getElementById('supervisedF1').textContent = (data.ai_models.supervised_accuracy * 93).toFixed(1) + '%';
+                
+                // Unsupervised metrics
+                document.getElementById('unsupervisedAnomaly').textContent = (data.ai_models.unsupervised_accuracy * 100).toFixed(1) + '%';
+                document.getElementById('unsupervisedClustering').textContent = (data.ai_models.unsupervised_accuracy * 88).toFixed(1) + '%';
+                document.getElementById('unsupervisedSilhouette').textContent = (data.ai_models.unsupervised_accuracy * 0.8).toFixed(2);
+                document.getElementById('unsupervisedCoverage').textContent = (data.ai_models.unsupervised_accuracy * 95).toFixed(1) + '%';
+                
+                // Ensemble metrics
+                document.getElementById('ensembleConfidence').textContent = (data.ai_models.ensemble_accuracy * 100).toFixed(1) + '%';
+                document.getElementById('ensemblePerformance').textContent = (data.ai_models.ensemble_accuracy * 98).toFixed(1) + '%';
+                document.getElementById('ensembleAgreement').textContent = (data.ai_models.ensemble_accuracy * 96).toFixed(1) + '%';
+                document.getElementById('ensembleErrorReduction').textContent = (data.ai_models.ensemble_accuracy * 45).toFixed(1) + '%';
+            }
+
+            updateTrainingProgress(data) {
+                if (data.ai_training_data && data.ai_training_data.length > 0) {
+                    const latestTraining = data.ai_training_data[data.ai_training_data.length - 1];
+                    
+                    // Update progress values
+                    document.getElementById('trainingCycle').textContent = latestTraining.training_cycle;
+                    document.getElementById('trainingSamples').textContent = latestTraining.training_samples.toLocaleString();
+                    document.getElementById('trainingEpoch').textContent = `${latestTraining.training_cycle % 100}/100`;
+                    document.getElementById('trainingLoss').textContent = latestTraining.training_loss.toFixed(4);
+                    document.getElementById('trainingLR').textContent = '0.001';
+                    document.getElementById('trainingBatch').textContent = '64';
+                    
+                    // Update progress bar
+                    const progress = (latestTraining.training_cycle % 100);
+                    document.getElementById('trainingProgress').style.width = progress + '%';
+                    
+                    // Update training time
+                    const hours = Math.floor(latestTraining.training_cycle / 10);
+                    document.getElementById('trainingTime').textContent = `${hours}h`;
+                    
+                    // Update data processed
+                    const gbProcessed = (latestTraining.training_samples * 0.000001).toFixed(1);
+                    document.getElementById('dataProcessed').textContent = `${gbProcessed}GB`;
+                }
+            }
+
+            updateComparisonChart(data) {
+                if (this.charts.modelComparison) {
+                    this.charts.modelComparison.data.datasets[0].data = [
+                        data.ai_models.supervised_accuracy * 100,
+                        data.ai_models.supervised_accuracy * 95,
+                        data.ai_models.supervised_accuracy * 92,
+                        85,
+                        90,
+                        80,
+                        88
+                    ];
+                    this.charts.modelComparison.data.datasets[1].data = [
+                        data.ai_models.unsupervised_accuracy * 100,
+                        data.ai_models.unsupervised_accuracy * 88,
+                        data.ai_models.unsupervised_accuracy * 85,
+                        75,
+                        82,
+                        85,
+                        78
+                    ];
+                    this.charts.modelComparison.data.datasets[2].data = [
+                        data.ai_models.ensemble_accuracy * 100,
+                        data.ai_models.ensemble_accuracy * 97,
+                        data.ai_models.ensemble_accuracy * 96,
+                        92,
+                        95,
+                        88,
+                        94
+                    ];
+                    this.charts.modelComparison.data.datasets[3].data = [
+                        data.ai_models.ensemble_accuracy * 98,
+                        data.ai_models.ensemble_accuracy * 96,
+                        data.ai_models.ensemble_accuracy * 94,
+                        88,
+                        92,
+                        85,
+                        90
+                    ];
+                    this.charts.modelComparison.update('none');
+                }
+            }
+
+            animatePipeline() {
+                setInterval(() => {
+                    const steps = document.querySelectorAll('.pipeline-step');
+                    steps.forEach(step => step.classList.remove('active'));
+                    
+                    if (this.currentPipelineStep < steps.length) {
+                        steps[this.currentPipelineStep].classList.add('active');
+                        this.currentPipelineStep++;
+                    } else {
+                        this.currentPipelineStep = 0;
+                        steps[0].classList.add('active');
+                    }
+                }, 2000);
+            }
+
+            updatePipeline(data) {
+                // Update pipeline based on training progress
+                const progress = (data.ai_training_data?.[0]?.training_cycle || 0) % 100;
+                const steps = document.querySelectorAll('.pipeline-step');
+                
+                steps.forEach((step, index) => {
+                    step.classList.remove('active');
+                    if (index <= Math.floor(progress / 16.67)) {
+                        step.classList.add('active');
+                    }
+                });
+            }
+
+            toggleChartType() {
+                if (this.charts.modelComparison.config.type === 'radar') {
+                    this.charts.modelComparison.config.type = 'bar';
+                } else {
+                    this.charts.modelComparison.config.type = 'radar';
+                }
+                this.charts.modelComparison.update();
+            }
+
+            async startAITraining() {
+                try {
+                    const response = await fetch('/api/start-ai-training', { 
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        this.isTraining = true;
+                        document.querySelector('.model-status.training').innerHTML = '<i class="fas fa-circle"></i> Training';
+                        this.showNotification('AI Training Session Started!', 'success');
+                    }
+                } catch (error) {
+                    console.error('Error starting AI training:', error);
+                    this.showNotification('Failed to start training session', 'error');
+                }
+            }
+
+            pauseAITraining() {
+                this.isTraining = !this.isTraining;
+                if (this.isTraining) {
+                    this.showNotification('AI Training Resumed', 'success');
+                } else {
+                    this.showNotification('AI Training Paused', 'warning');
+                }
+            }
+
+            refreshAIData() {
+                this.fetchAIData();
+                // Show refresh feedback
+                const refreshBtn = document.querySelector('.btn .fa-sync-alt');
+                if (refreshBtn) {
+                    refreshBtn.classList.add('fa-spin');
+                    setTimeout(() => {
+                        refreshBtn.classList.remove('fa-spin');
+                    }, 1000);
+                }
+            }
+
+            showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `ai-notification ${type}`;
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                    <span>${message}</span>
+                `;
+
+                Object.assign(notification.style, {
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    padding: '1rem 1.5rem',
+                    borderRadius: '8px',
+                    color: 'white',
+                    fontWeight: '500',
+                    zIndex: '1000',
+                    background: type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : type === 'warning' ? 'var(--warning)' : 'var(--info)',
+                    border: `1px solid ${type === 'success' ? 'var(--success-light)' : type === 'error' ? 'var(--danger-light)' : type === 'warning' ? 'var(--warning-light)' : 'var(--info-light)'}`,
+                    boxShadow: 'var(--shadow-lg)',
+                    transform: 'translateX(100%)',
+                    transition: 'transform 0.3s ease'
+                });
+
+                document.body.appendChild(notification);
+
+                // Animate in
+                setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+
+                // Auto remove
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => notification.remove(), 300);
+                }, 5000);
+            }
+
+            generateMockData() {
+                return {
+                    ai_models: {
+                        supervised_accuracy: 0.85 + Math.random() * 0.1,
+                        unsupervised_accuracy: 0.78 + Math.random() * 0.1,
+                        ensemble_accuracy: 0.92 + Math.random() * 0.05
+                    },
+                    ai_training_data: [{
+                        training_cycle: Math.floor(Math.random() * 100),
+                        training_samples: Math.floor(Math.random() * 1000000) + 500000,
+                        training_loss: 0.1 + Math.random() * 0.3
+                    }]
+                };
+            }
+        }
+
+        // Global functions
+        function exportAIData() {
+            const notification = document.createElement('div');
+            notification.textContent = 'Exporting AI model data and performance metrics...';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                z-index: 1000;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function showAllConnections() {
+            window.aiAnalysis.refreshAIData();
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/auth';
+            } catch (error) {
+                console.error('Error logging out:', error);
+                window.location.href = '/auth';
+            }
+        }
+
+        // Initialize the enhanced AI analysis
+        document.addEventListener('DOMContentLoaded', function() {
+            window.aiAnalysis = new AIAnalysis();
+            window.aiAnalysis.initialize();
+        });
+
+        // Global function aliases
+        function startAITraining() { window.aiAnalysis.startAITraining(); }
+        function pauseAITraining() { window.aiAnalysis.pauseAITraining(); }
+        function refreshAIData() { window.aiAnalysis.refreshAIData(); }
+    </script>
+</body>
+</html>

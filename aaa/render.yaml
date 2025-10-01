@@ -1,0 +1,58 @@
+services:
+  # Main Web Service
+  - type: web
+    name: cybersecurity-platform
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 4 --threads 2 --timeout 120
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cybersecurity_db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: cybersecurity-redis
+          property: connectionString
+      - key: FLASK_ENV
+        value: production
+      - key: SENTRY_DSN
+        value: your-sentry-dsn-here
+
+  # Celery Worker for Background Tasks
+  - type: worker
+    name: celery-worker
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: celery -A celery_app.celery worker --loglevel=info --concurrency=2
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cybersecurity_db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: cybersecurity-redis
+          property: connectionString
+      - key: FLASK_ENV
+        value: production
+
+  # Redis Service
+  - type: redis
+    name: cybersecurity-redis
+    plan: free
+    ipAllowList: []  # Allow all connections
+
+databases:
+  - name: cybersecurity_db
+    plan: free
+    databaseName: cybersecurity
+    user: cybersecurity_user
